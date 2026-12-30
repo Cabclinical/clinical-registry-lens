@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0
+- MCP server, so an AI assistant can run the Lens checks on your own computer: inspect up to 20 studies, save dated records, and see what changed since.
+- The web page works as in 0.3.0, and the checks and comparison rules are the same.
+
 ## 0.3.0
 - Check up to 20 studies together, with one table showing which records have flags to review.
 - Save the set as one file, then open it later to see which studies changed.

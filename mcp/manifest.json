@@ -1,0 +1,40 @@
+{
+  "manifest_version": "0.3",
+  "name": "clinicalregistry-lens",
+  "display_name": "ClinicalRegistry Lens",
+  "version": "0.4.0",
+  "description": "Check how complete and current ClinicalTrials.gov records are, and see what changed in the studies you follow.",
+  "long_description": "ClinicalRegistry Lens checks up to 20 public ClinicalTrials.gov records at a time with fixed, reproducible rules, saves dated copies in a folder on your computer, and compares them with the current records later.\n\nIt runs on your computer. NCT numbers are sent to ClinicalTrials.gov. Results are passed to the AI assistant you use it with.\n\nFor information only. Not medical advice, regulatory verification or eligibility determination.",
+  "author": { "name": "Cabimeryl Clinical", "email": "hello@cabimeryl.com", "url": "https://cabimeryl.com/" },
+  "repository": { "type": "git", "url": "https://github.com/cabclinical/clinical-registry-lens" },
+  "homepage": "https://cabclinical.github.io/clinical-registry-lens/",
+  "support": "https://github.com/cabclinical/clinical-registry-lens/issues",
+  "license": "MIT",
+  "keywords": ["clinical-trials", "clinicaltrials-gov", "trial-registry"],
+  "server": {
+    "type": "node",
+    "entry_point": "mcp/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/mcp/server.js"],
+      "env": { "LENS_FOLDER": "${user_config.folder}" }
+    }
+  },
+  "user_config": {
+    "folder": {
+      "type": "directory",
+      "title": "Lens folder",
+      "description": "Where saved study records are kept.",
+      "default": "${HOME}/ClinicalRegistryLens",
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "inspect_studies", "description": "Check up to 20 current records for gaps, old dates and conflicts." },
+    { "name": "save_study_records", "description": "Save dated copies of study records on this computer." },
+    { "name": "list_saved_records", "description": "List the records saved on this computer." },
+    { "name": "check_for_changes", "description": "Compare saved records with the current ones." },
+    { "name": "compare_saved_records", "description": "Compare two saved records of the same study." }
+  ],
+  "compatibility": { "platforms": ["win32", "darwin", "linux"], "runtimes": { "node": ">=18.0.0" } }
+}
