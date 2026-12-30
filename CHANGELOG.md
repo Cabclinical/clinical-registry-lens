@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.2
+- Overall status Unknown now raises a review flag, with the last known status when recorded. It previously raised none.
+- "Save full record" button for live lookups. The saved file can be imported again.
+- Source code link in the footer.
+- Rule version raised to 0.1.2, because the new flag changes what exports contain.
+
 ## 0.1.1
 - Site table opens on all reported countries; it previously defaulted to Canada when Canada was present.
 - Reference date for the 12-month verification rule, defaulting to today and settable to a fixed date, recorded in the CSV, evidence JSON and provenance block.

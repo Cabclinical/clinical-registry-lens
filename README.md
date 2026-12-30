@@ -2,7 +2,7 @@
 
 A small, open-source clinical trial registry inspection utility maintained by Cabimeryl Clinical. It reads a public ClinicalTrials.gov v2 record, separates overall from individual site recruitment, reports record verification and posting dates, and makes information gaps visible.
 
-**Status:** v0.1.1 initial release candidate. Not a clinical, regulatory or eligibility validation service.
+**Status:** v0.1.2 initial release candidate. Not a clinical, regulatory or eligibility validation service.
 
 ## Try locally
 
@@ -12,6 +12,7 @@ Download this repository, then open `index.html` in a modern browser. The synthe
 - Inspect overall status, recorded site status, date fields, and results indicator.
 - Select the country filter. The CSV includes **all** original site rows and the JSON includes the flags, fields and provenance.
 - Set the reference date if you need the 12-month verification rule applied against a fixed date rather than today, so the same record gives the same result later. It defaults to today and is recorded in the CSV, the evidence JSON and the provenance block.
+- Save the full record from a live lookup. The file holds the registry record as retrieved, with the retrieval time (UTC) in its name, and can be imported again. It includes any study contact details the registry publishes; do not use them for marketing lists. The inspection JSON holds only selected fields and cannot be imported.
 - Import a public ClinicalTrials.gov v2 study JSON record; the original retrieval date is unknown.
 
 ## GitHub Pages
@@ -32,7 +33,7 @@ Live information is obtained directly from ClinicalTrials.gov, e.g. `/api/v2/stu
 
 Data attribution, latest processing timestamp when available, retrieval time, transformation description and rule version are shown. No public registry dataset is bundled. Synthetic example is fabricated. Source code is MIT licensed; upstream data is governed by [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions). See [data definitions](https://clinicaltrials.gov/policy/protocol-definitions) and [API docs](https://clinicaltrials.gov/data-about-studies/learn-about-api). Do not use the registry for marketing contact lists.
 
-The Lens review flag for verification greater than 12 months is a project-specific rule, not a compliance judgment. It is measured against the reference date, which defaults to today and can be set to a fixed date. Month/year-only dates use intervals, not invented days. Missing/unrecognized site status is explicitly shown; rows are not deduplicated. Recruitment overall and local are not conflated. An absence in a record does not establish absence in the real world. Results posted is a registry indicator, not proof of treatment effectiveness. Results not posted does not establish noncompliance.
+The Lens review flag for verification greater than 12 months is a project-specific rule, not a compliance judgment. It is measured against the reference date, which defaults to today and can be set to a fixed date. Month/year-only dates use intervals, not invented days. Missing/unrecognized site status is explicitly shown; rows are not deduplicated. Recruitment overall and local are not conflated. An absence in a record does not establish absence in the real world. Results posted is a registry indicator, not proof of treatment effectiveness. Results not posted does not establish noncompliance. An overall status of Unknown is flagged for review with the last known status when the registry records one; it does not establish whether a study is open or closed.
 
 ## Contributions
 

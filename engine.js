@@ -1,7 +1,7 @@
-/* ClinicalRegistry Lens v0.1.1 — deterministic public-record inspection. */
+/* ClinicalRegistry Lens v0.1.2 — deterministic public-record inspection. */
 (function(root){
 'use strict';
-const VERSION='0.1.1', BASE='https://clinicaltrials.gov', idRx=/^NCT\d{8}$/;
+const VERSION='0.1.2', BASE='https://clinicaltrials.gov', idRx=/^NCT\d{8}$/;
 const VALID_STATUS=new Set(['RECRUITING','NOT_YET_RECRUITING','ACTIVE_NOT_RECRUITING','ENROLLING_BY_INVITATION','COMPLETED','SUSPENDED','TERMINATED','WITHDRAWN','UNKNOWN','AVAILABLE','NO_LONGER_AVAILABLE','TEMPORARILY_NOT_AVAILABLE','APPROVED_FOR_MARKETING','WITHHELD']);
 const txt=v=>typeof v==='string'&&v.trim()?v.trim():null;
 const array=x=>Array.isArray(x)?x:[];
@@ -20,6 +20,7 @@ function inspect(raw,{asOf,retrievedAt=null,dataTimestamp=null,mode='imported',e
  const verification=txt(s.statusVerifiedDate),posted=txt(s.lastUpdatePostDateStruct?.date);
  const age=ageFlag(verification,asOf);
  if(!valid)flag('OVERALL_STATUS','not recorded','Overall recruitment status is missing or unrecognized.','protocolSection.statusModule.overallStatus');
+ if(status==='UNKNOWN'){const last=txt(s.lastKnownStatus);flag('OVERALL_STATUS_UNKNOWN','review needed','The registry lists the overall status as Unknown. ClinicalTrials.gov shows this when a study last listed as recruiting, not yet recruiting, or active but not recruiting has passed its completion date and has not been verified within the past 2 years. '+(last?'Last known status: '+last.toLowerCase().replace(/_/g,' ')+'. ':'No last known status is recorded. ')+'This does not establish whether the study is open or closed.','protocolSection.statusModule.overallStatus / protocolSection.statusModule.lastKnownStatus')}
  if(age==='older')flag('VERIFICATION_AGE','review needed','Record verification is more than 12 calendar months old. This is a Lens review flag, not a finding that recruitment is closed.','protocolSection.statusModule.statusVerifiedDate');
  else if(age==='uncertain'||age==='future')flag('VERIFICATION_AGE','review needed','Verification date precision or chronology prevents a clear 12-month assessment.','protocolSection.statusModule.statusVerifiedDate');
  else if(age==='unknown')flag('VERIFICATION_AGE','not recorded','No usable record verification date. Last update posted is not a substitute.','protocolSection.statusModule.statusVerifiedDate');
@@ -39,5 +40,6 @@ function inspect(raw,{asOf,retrievedAt=null,dataTimestamp=null,mode='imported',e
 function summarizeSites(rep,country='all'){const rows=country==='all'?rep.locations:rep.locations.filter(x=>x.country===country);return {rows,total:rows.length,recruiting:rows.filter(x=>x.recruiting).length,missing:rows.filter(x=>!x.known).length}}
 function safeCsv(v){let s=v===null||v===undefined?'':String(v);if(/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function csv(rep){const hdr=['nct_id','source','source_url','retrieved_at','registry_data_timestamp','reference_date','rule_version','mode','overall_status','record_verification_date','last_update_posted','has_results','location_row','country','region','city','facility','site_status'];const common=[rep.nctId,rep.source,rep.sourceUrl,rep.retrievedAt,rep.dataTimestamp,rep.asOf,VERSION,rep.mode,rep.overallStatus,rep.verificationDate,rep.lastUpdatePosted,rep.hasResults];return [hdr,...(rep.locations.length?rep.locations.map(x=>[...common,x.row,x.country,x.region,x.city,x.facility,x.status]):[[...common,'','','','','','']])].map(row=>row.map(safeCsv).join(',')).join('\r\n')}
-const api={VERSION,idFrom,dateRange,ageFlag,inspect,summarizeSites,csv};if(typeof module==='object'&&module.exports)module.exports=api;else root.Lens=api;
+function recordFileName(nctId,retrievedAt){return nctId+'-record-'+String(retrievedAt).replace(/\.\d+Z$/,'Z').replace(/[-:]/g,'')+'.json'}
+const api={VERSION,idFrom,dateRange,ageFlag,inspect,summarizeSites,csv,recordFileName};if(typeof module==='object'&&module.exports)module.exports=api;else root.Lens=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
