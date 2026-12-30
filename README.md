@@ -34,6 +34,10 @@ The Lens compares overall status, enrolment, start and completion dates, primary
 
 The Lens cannot retrieve past versions, so save the full record of any study you want to follow. ClinicalTrials.gov shows past versions under each study's Record History tab.
 
+## Use it with an AI assistant
+
+The Lens also comes as an MCP server, a small program that lets an AI assistant such as Claude run the same checks for you. It runs on your computer. See [how to install and use it](mcp/README.md).
+
 ## What it does
 
 - **Separates statuses.** Overall recruitment status and individual site status are different registry fields, and the Lens keeps them apart.
@@ -99,6 +103,7 @@ To run the rule tests (Node.js 22 or later recommended, nothing to install):
 node tests/engine.test.cjs
 node tests/compare.test.cjs
 node tests/batch.test.cjs
+node tests/mcp.test.cjs
 ```
 
 ## Feedback and contributions
@@ -109,6 +114,6 @@ If the Lens is useful to you, a star helps others find it.
 
 ## Status, citation and license
 
-v0.3.0. See the [changelog](CHANGELOG.md).
+v0.4.0. See the [changelog](CHANGELOG.md).
 
 To cite the Lens, use **Cite this repository** on GitHub or [CITATION.cff](CITATION.cff). The software is [MIT licensed](LICENSE); the license does not cover registry data.
