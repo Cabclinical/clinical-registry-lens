@@ -6,4 +6,13 @@ assert.equal(lens.ageFlag('2025-12',asOf),'uncertain');assert.equal(lens.ageFlag
 const inspect=b=>lens.inspect(b,{asOf,mode:'synthetic'});const r=inspect(base);assert.equal(r.sourceUrl,null);assert.equal(r.hasResults,false);assert.equal(lens.summarizeSites(r,'Canada').recruiting,0);assert.equal(lens.summarizeSites(r,'Canada').missing,1);assert.equal(r.flags.some(f=>f.code==='STATUS_CONFLICT'),false);
 const closed=structuredClone(base);closed.protocolSection.statusModule.overallStatus='COMPLETED';assert.ok(inspect(closed).flags.some(f=>f.code==='STATUS_CONFLICT'));const absent=structuredClone(base);absent.protocolSection.contactsLocationsModule.locations=[];delete absent.hasResults;assert.equal(inspect(absent).hasResults,null);assert.ok(inspect(absent).flags.some(f=>f.code==='SITE_LIST'));
 const unknown=structuredClone(base);unknown.protocolSection.contactsLocationsModule.locations[1].status='UNKNOWN';assert.equal(lens.summarizeSites(inspect(unknown),'Canada').missing,1);assert.ok(inspect(unknown).flags.some(f=>f.code==='SITE_STATUS'));
-const attack=structuredClone(base);attack.protocolSection.contactsLocationsModule.locations[0].facility='=HYPERLINK("http://example.test")';assert.ok(lens.csv(inspect(attack)).includes("'=HYPERLINK"));assert.equal(JSON.stringify(inspect(base)),JSON.stringify(inspect(base)));assert.throws(()=>lens.inspect({}, {asOf}));assert.throws(()=>lens.inspect(base,{asOf,expectedId:'NCT12345678'}));console.log('All deterministic engine assertions passed.');
+const attack=structuredClone(base);attack.protocolSection.contactsLocationsModule.locations[0].facility='=HYPERLINK("http://example.test")';assert.ok(lens.csv(inspect(attack)).includes("'=HYPERLINK"));assert.equal(JSON.stringify(inspect(base)),JSON.stringify(inspect(base)));assert.throws(()=>lens.inspect({}, {asOf}));assert.throws(()=>lens.inspect(base,{asOf,expectedId:'NCT12345678'}));// A closed study: absent site status is normal, and the flag says so.
+const shut=structuredClone(base);shut.protocolSection.statusModule.overallStatus='TERMINATED';
+const shutFlag=inspect(shut).flags.find(f=>f.code==='SITE_STATUS');
+assert.equal(shutFlag.state,'not recorded');assert.match(shutFlag.detail,/commonly absent once a study has closed/);assert.match(shutFlag.detail,/overall status is terminated/);
+const open=inspect(base).flags.find(f=>f.code==='SITE_STATUS');
+assert.equal(open.state,'review needed');assert.doesNotMatch(open.detail,/commonly absent/);
+// The reference date is the only time input: same record, same date, same bytes.
+assert.equal(JSON.stringify(lens.inspect(base,{asOf:'2026-06-01',mode:'synthetic'})),JSON.stringify(lens.inspect(base,{asOf:'2026-06-01',mode:'synthetic'})));
+assert.notEqual(JSON.stringify(lens.inspect(base,{asOf:'2026-06-01',mode:'synthetic'})),JSON.stringify(lens.inspect(base,{asOf:'2027-06-01',mode:'synthetic'})));
+console.log('All deterministic engine assertions passed.');
