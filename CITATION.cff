@@ -3,6 +3,6 @@ message: "If you use this software, please cite it using this metadata."
 title: "ClinicalRegistry Lens"
 authors:
   - name: "Cabimeryl Clinical"
-version: 0.1.1
+version: 0.1.2
 license: MIT
 type: software

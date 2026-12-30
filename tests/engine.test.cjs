@@ -15,4 +15,15 @@ assert.equal(open.state,'review needed');assert.doesNotMatch(open.detail,/common
 // The reference date is the only time input: same record, same date, same bytes.
 assert.equal(JSON.stringify(lens.inspect(base,{asOf:'2026-06-01',mode:'synthetic'})),JSON.stringify(lens.inspect(base,{asOf:'2026-06-01',mode:'synthetic'})));
 assert.notEqual(JSON.stringify(lens.inspect(base,{asOf:'2026-06-01',mode:'synthetic'})),JSON.stringify(lens.inspect(base,{asOf:'2027-06-01',mode:'synthetic'})));
+// Overall status Unknown is a recognized value, but it is flagged for review.
+const unk=structuredClone(base);unk.protocolSection.statusModule.overallStatus='UNKNOWN';unk.protocolSection.statusModule.lastKnownStatus='NOT_YET_RECRUITING';
+const unkFlags=inspect(unk).flags.filter(f=>f.code==='OVERALL_STATUS_UNKNOWN');
+assert.equal(unkFlags.length,1);assert.equal(unkFlags[0].state,'review needed');assert.match(unkFlags[0].detail,/Last known status: not yet recruiting\./);
+assert.equal(inspect(unk).flags.some(f=>f.code==='OVERALL_STATUS'),false);assert.equal(inspect(unk).overallStatus,'UNKNOWN');
+delete unk.protocolSection.statusModule.lastKnownStatus;assert.match(inspect(unk).flags.find(f=>f.code==='OVERALL_STATUS_UNKNOWN').detail,/No last known status is recorded/);
+assert.equal(inspect(base).flags.some(f=>f.code==='OVERALL_STATUS_UNKNOWN'),false);
+assert.equal(lens.recordFileName('NCT12345678','2026-12-30T15:04:05.678Z'),'NCT12345678-record-20261230T150405Z.json');
+// The version shown on the page and in the citation file matches the rule version.
+const read=f=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',f),'utf8');
+assert.ok(read('index.html').includes('v'+lens.VERSION+' '));assert.ok(read('CITATION.cff').includes('version: '+lens.VERSION));assert.ok(read('CHANGELOG.md').includes('## '+lens.VERSION));
 console.log('All deterministic engine assertions passed.');
