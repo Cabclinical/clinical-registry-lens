@@ -12,3 +12,4 @@ jobs:
           node-version: '22'
       - run: node tests/engine.test.cjs
       - run: node tests/compare.test.cjs
+      - run: node tests/batch.test.cjs

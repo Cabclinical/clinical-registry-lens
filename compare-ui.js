@@ -5,16 +5,6 @@ let first=null,second=null,result=null,liveRecord=null,run=0;
 const say=(s,error=false)=>{$('cMessage').textContent=s;$('cMessage').classList.toggle('error',error)};
 const secondIsLive=()=>$('cLive').checked;
 
-function setMode(mode){
- const comparing=mode==='compare';
- $('inspectView').hidden=comparing;$('compareView').hidden=!comparing;
- for(const [id,on] of [['modeInspect',!comparing],['modeCompare',comparing]]){$(id).classList.toggle('outline',!on);if(on)$(id).setAttribute('aria-current','page');else $(id).removeAttribute('aria-current')}
-}
-const modeFromAddress=()=>setMode(location.hash==='#compare'?'compare':'inspect');
-$('modeInspect').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);setMode('inspect')};
-$('modeCompare').onclick=()=>{history.replaceState(null,'','#compare');setMode('compare')};
-window.addEventListener('hashchange',modeFromAddress);modeFromAddress();
-
 function clearResult(){++run;result=null;liveRecord=null;$('cReport').hidden=true;$('cSubmit').disabled=false}
 async function readFile(input,label){
  const f=input.files?.[0];if(!f)return undefined;
@@ -62,6 +52,7 @@ $('cDemo').onclick=()=>{
 const SOURCE={
  live:v=>'Current record, retrieved from ClinicalTrials.gov '+v.retrievedAt.slice(0,16).replace('T',' ')+' UTC',
  synthetic:()=>'Synthetic example, not registry data',
+ set:v=>'Saved set, unverified. '+(v.retrievedAt?'Retrieved '+v.retrievedAt.slice(0,10)+' according to the set file':'Retrieval date not known'),
  file:v=>'Saved file, unverified. '+(v.retrievedAt?'Retrieved '+v.retrievedAt.slice(0,10)+' according to its file name':'Retrieval date not known')
 };
 function render(r){
@@ -97,6 +88,8 @@ function render(r){
  $('cNone').textContent=none.length?'Not recorded in either version: '+none.join(', ')+'.':'';
  $('cHistory').hidden=r.later.source==='synthetic';$('cHistory').href='https://clinicaltrials.gov/study/'+r.nctId+'?tab=history';
 }
+// Opens one study's comparison from a set.
+window.showComparison=(r,live)=>{clearResult();render(r);if(live){liveRecord=live;$('cSave').hidden=false}say('Opened from your set. Select “Check several studies” to go back.')};
 $('cCSV').onclick=()=>{if(result)download(result.nctId+'-changes.csv',LensCompare.csv(result),'text/csv;charset=utf-8')};
 $('cSave').onclick=()=>{if(result&&liveRecord)download(Lens.recordFileName(result.nctId,result.later.retrievedAt),JSON.stringify(liveRecord,null,2),'application/json')};
 $('cPrint').onclick=()=>{$('cDetails').querySelectorAll('details').forEach(d=>d.open=true);window.print()};

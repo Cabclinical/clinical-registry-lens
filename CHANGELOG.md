@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+- Check up to 20 studies together, with one table showing which records have flags to review.
+- Save the set as one file, then open it later to see which studies changed.
+- Studies the registry does not return are named.
+- Summary CSV and changes CSV for the whole set, and synthetic examples.
+- The checks and comparison rules are the same as in 0.2.0.
+
 ## 0.2.0
 - Compare two versions of the same study: a saved record against the current registry record, or two saved records.
 - Covers overall status, enrolment, key dates, primary and secondary endpoints, eligibility, sites, title, sponsor, phase and results availability.
