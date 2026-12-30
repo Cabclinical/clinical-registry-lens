@@ -1,6 +1,10 @@
 'use strict';
 const $=id=>document.getElementById(id);
-const asOf=()=>new Date().toISOString().slice(0,10);
+const today=()=>new Date().toISOString().slice(0,10);
+// The 12-month rule is measured against this date. It defaults to today, and is
+// settable so the same record can be re-inspected against a fixed date and give
+// the same result - which is what 'deterministic' has to mean to be checkable.
+const asOf=()=>{const v=$('asOf')?.value;return /^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:today()};
 const msg=(s,error=false)=>{$('message').textContent=s;$('message').classList.toggle('error',error)};
 const show=v=>v===null||v===undefined||v===''?'Not recorded':String(v);
 const status=v=>v?String(v).toLowerCase().replaceAll('_',' ').replace(/^./,x=>x.toUpperCase()):'Not recorded';
@@ -16,7 +20,7 @@ function render(rep){
  $('metrics').replaceChildren();const rows=[['Overall recruitment',status(rep.overallStatus),'Registry-reported status'],['Verification date',show(rep.verificationDate),'Responsible party’s verification'],['Last update posted',show(rep.lastUpdatePosted),'Registry posting date'],['Results availability',rep.hasResults===true?'Posted':rep.hasResults===false?'Not posted':'Unknown','Not a measure of effectiveness']];
  for(const [l,v,n] of rows){const c=el('div',undefined,'metric');c.append(el('div',l,'label'),el('strong',v),el('small',n));$('metrics').append(c)}
  $('flags').replaceChildren();if(!rep.flags.length){$('flags').append(el('p','No flags from the implemented checks. This is not a validation of the study or its completeness.','muted'))}else for(const f of rep.flags){const x=el('div',undefined,'flag'),b=el('span',f.state,f.state==='review needed'?'badge review':'badge missing'),d=el('div');d.append(el('p',f.detail),el('small',f.field));x.append(b,d);$('flags').append(x)}
- $('country').replaceChildren(new Option('All reported countries','all'));const countries=[...new Set(rep.locations.map(x=>x.country).filter(Boolean))].sort();countries.forEach(c=>$('country').add(new Option(c,c)));if(countries.includes('Canada'))$('country').value='Canada';renderSites();
+ $('country').replaceChildren(new Option('All reported countries','all'));const countries=[...new Set(rep.locations.map(x=>x.country).filter(Boolean))].sort();countries.forEach(c=>$('country').add(new Option(c,c)));renderSites();
  $('provenance').replaceChildren();for(const [k,v] of [['Data source',rep.mode==='synthetic'?'Synthetic fixture (not ClinicalTrials.gov data)':rep.source],['Official record',rep.sourceUrl],['API endpoint',rep.apiUrl],['Retrieved at (UTC)',rep.retrievedAt],['Registry processing timestamp',rep.dataTimestamp],['Reference date (UTC)',rep.asOf],['Rules and schema',rep.schemaVersion],['Transformations',rep.transformation]]){$('provenance').append(el('dt',k),el('dd',show(v)))}
  ['exportCSV','exportJSON','print'].forEach(id=>$(id).disabled=false);
 }
@@ -30,4 +34,5 @@ $('lookup').onsubmit=async e=>{e.preventDefault();const req=++active;clear();let
 };
 $('demo').onclick=()=>{++active;$('fetch').disabled=false;clear();render(Lens.inspect(DEMO,{asOf:asOf(),mode:'synthetic'}));msg('Synthetic example loaded. No actual trial data.');};
 $('upload').onchange=async e=>{const f=e.target.files?.[0];if(!f)return;const req=++active;$('fetch').disabled=false;clear();try{if(f.size>10*1024*1024)throw Error('Please use a JSON file smaller than 10 MB.');const raw=JSON.parse(await f.text());if(req!==active)return;const rep=Lens.inspect(raw,{asOf:asOf(),mode:'imported'});render(rep);msg('Record imported locally. Original retrieval and processing dates not verified.')}catch(e){if(req===active)msg('Import rejected: '+e.message,true)}finally{$('upload').value=''}};
+if($('asOf'))$('asOf').value=today();
 $('country').onchange=renderSites;$('exportJSON').onclick=()=>{if(report)download(report.nctId+'-lens.json',JSON.stringify(report,null,2),'application/json')};$('exportCSV').onclick=()=>{if(report)download(report.nctId+'-sites.csv',Lens.csv(report),'text/csv;charset=utf-8')};$('print').onclick=()=>window.print();
