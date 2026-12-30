@@ -122,17 +122,21 @@ function tally(details){
  const n=k=>details.filter(d=>d.kind===k).length;
  return [['removed','no longer listed'],['added','added'],['changed','changed']].filter(([k])=>n(k)).map(([k,w])=>n(k)+' '+w).join(', ');
 }
-function csv(r){
+function csvAll(results,missing=[]){
  const hdr=['nct_id','field','registry_field','change','item','part','earlier','later','earlier_last_update_posted','later_last_update_posted','earlier_source','later_source','earlier_retrieved_at','later_retrieved_at','version_order','rule_version'];
- const end=[r.earlier.lastUpdatePosted,r.later.lastUpdatePosted,r.earlier.source,r.later.source,r.earlier.retrievedAt,r.later.retrievedAt,r.order,r.schemaVersion];
  const rows=[];
+ for(const r of results){
+ const end=[r.earlier.lastUpdatePosted,r.later.lastUpdatePosted,r.earlier.source,r.later.source,r.earlier.retrievedAt,r.later.retrievedAt,r.order,r.schemaVersion];
  for(const c of r.changes){
   if(!c.details.length)rows.push([r.nctId,c.label,c.field,'changed','','',c.before,c.after,...end]);
   for(const d of c.details)rows.push([r.nctId,c.label,c.field,d.kind,d.item,d.part,d.before,d.after,...end]);
  }
  for(const u of r.unchanged)rows.push([r.nctId,u.label,u.field,u.recorded?'unchanged':'not recorded in either','','','','',...end]);
+ }
+ for(const id of missing)rows.push([id,'Whole record','','not returned by the registry',...Array(11).fill(''),Lens.VERSION]);
  return [hdr,...rows].map(row=>row.map(Lens.safeCsv).join(',')).join('\r\n');
 }
-const api={compare,csv,tally,retrievedFromName};
+const csv=r=>csvAll([r]);
+const api={compare,csv,csvAll,tally,retrievedFromName};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.LensCompare=api;
 })(typeof globalThis!=='undefined'?globalThis:this);
