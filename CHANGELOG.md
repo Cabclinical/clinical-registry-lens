@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+- Compare two versions of the same study: a saved record against the current registry record, or two saved records.
+- Covers overall status, enrolment, key dates, primary and secondary endpoints, eligibility, sites, title, sponsor, phase and results availability.
+- Changes CSV, printable comparison, and a synthetic example.
+- Rule version raised to 0.2.0. The single-record checks are the same as in 0.1.2.
+
 ## 0.1.2
 - Overall status Unknown now raises a review flag, with the last known status when recorded. It previously raised none.
 - "Save full record" button for live lookups. The saved file can be imported again.

@@ -20,6 +20,14 @@ It runs in your browser. No account, no installation, no tracking.
 
 You can also enter any other NCT number or ClinicalTrials.gov study URL, or select **Explore synthetic example**.
 
+## Compare two versions
+
+Open **[Compare two versions](https://cabclinical.github.io/clinical-registry-lens/#compare)** to see what changed in a study record. Compare a record you saved earlier with the current one, or two saved records. **Explore synthetic example** shows a comparison without any files.
+
+The Lens compares overall status, enrolment, start and completion dates, primary and secondary endpoints, eligibility, sites, title, sponsor, phase and results availability. Each difference names its registry field.
+
+The Lens cannot retrieve past versions, so save the full record of any study you want to follow. ClinicalTrials.gov shows past versions under each study's Record History tab.
+
 ## What it does
 
 - **Separates statuses.** Overall recruitment status and individual site status are different registry fields, and the Lens keeps them apart.
@@ -36,9 +44,10 @@ Anyone who works with trial registry records and needs to know how complete and 
 
 | Option | What you get |
 |---|---|
-| Save full record | The registry record as retrieved, with the retrieval time (UTC) in the file name. Can be imported again. |
+| Save full record | The registry record as retrieved, with the retrieval time (UTC) in the file name. Can be imported again, or compared with a later version. |
 | Download inspection JSON | The flags, selected fields and provenance. Cannot be imported. |
 | Download all site rows CSV | Every site row, whatever country filter is selected. |
+| Download changes CSV | Every difference found in a comparison, one per row, with the fields checked and unchanged. |
 | Print report | The current report, from your browser. |
 
 Saved records include any study contact details the registry publishes. Do not use them for marketing lists.
@@ -55,6 +64,10 @@ The Lens is for information only. It is not medical advice, regulatory verificat
 - Something absent from a record may still exist. A record with no listed sites does not show that there are none.
 - Posted results do not show that a treatment works. Results not posted do not show noncompliance.
 - Month-only and year-only dates are treated as ranges, not given an invented day. Site rows are not deduplicated.
+
+- A comparison shows differences between two records. It does not say why a change was made or whether it matters, and it does not show versions in between.
+- Endpoints, eligibility lines and sites are matched by name. A reworded one appears as one no longer listed and one added. Changes in order or spacing alone are not reported.
+- Fields outside the list above are not compared.
 
 Confirm participation details with the study team.
 
@@ -76,6 +89,7 @@ To run the rule tests (Node.js 22 or later recommended, nothing to install):
 
 ```sh
 node tests/engine.test.cjs
+node tests/compare.test.cjs
 ```
 
 ## Feedback and contributions
@@ -86,6 +100,6 @@ If the Lens is useful to you, a star helps others find it.
 
 ## Status, citation and license
 
-v0.1.2, initial release candidate. See the [changelog](CHANGELOG.md).
+v0.2.0. See the [changelog](CHANGELOG.md).
 
 To cite the Lens, use **Cite this repository** on GitHub or [CITATION.cff](CITATION.cff). The software is [MIT licensed](LICENSE); the license does not cover registry data.
