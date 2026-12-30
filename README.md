@@ -1,44 +1,91 @@
 # ClinicalRegistry Lens
 
-A small, open-source clinical trial registry inspection utility maintained by Cabimeryl Clinical. It reads a public ClinicalTrials.gov v2 record, separates overall from individual site recruitment, reports record verification and posting dates, and makes information gaps visible.
+**Read a clinical trial record. See the gaps.**
 
-**Status:** v0.1.2 initial release candidate. Not a clinical, regulatory or eligibility validation service.
+ClinicalRegistry Lens inspects public ClinicalTrials.gov study records using transparent, reproducible checks. It shows what a record says, what is missing, and what needs a closer look. An open-source project by [Cabimeryl Clinical](https://cabimeryl.com/).
 
-## Try locally
+### [Try it live](https://cabclinical.github.io/clinical-registry-lens/)
 
-Download this repository, then open `index.html` in a modern browser. The synthetic example and import work offline; live lookups need internet. If file-origin requests are restricted by your browser, serve the directory locally using `python -m http.server 8080` and open http://localhost:8080/.
+It runs in your browser. No account, no installation, no tracking.
 
-- Enter a public NCT number or canonical HTTPS ClinicalTrials.gov study URL.
-- Inspect overall status, recorded site status, date fields, and results indicator.
-- Select the country filter. The CSV includes **all** original site rows and the JSON includes the flags, fields and provenance.
-- Set the reference date if you need the 12-month verification rule applied against a fixed date rather than today, so the same record gives the same result later. It defaults to today and is recorded in the CSV, the evidence JSON and the provenance block.
-- Save the full record from a live lookup. The file holds the registry record as retrieved, with the retrieval time (UTC) in its name, and can be imported again. It includes any study contact details the registry publishes; do not use them for marketing lists. The inspection JSON holds only selected fields and cannot be imported.
-- Import a public ClinicalTrials.gov v2 study JSON record; the original retrieval date is unknown.
+![An inspection of the built-in synthetic example, showing overall status, dates and evidence checks](docs/screenshot.png)
 
-## GitHub Pages
+*The built-in synthetic example. Not a real study.*
 
-Create a repository named `clinical-registry-lens`. Copy the files from this release into its root. Run the tests below, review the repository contents and history, and make it public only when ready. Settings → Pages → Deploy from a branch → main → /(root). All files are static. No backend, API key or build is required. Demo URL after deployment: https://cabclinical.github.io/clinical-registry-lens/
+## Try an example
 
-## Tests
+1. Open the [live page](https://cabclinical.github.io/clinical-registry-lens/).
+2. Enter `NCT02374840` and select **Inspect live record**.
+3. When checked in December 2026, the registry listed this study's overall status as Unknown. The Lens flagged that, showed the last known status, and noted that the record had not been verified for more than 12 months.
 
-Node.js 22+ is recommended; no npm install needed:
+You can also enter any other NCT number or ClinicalTrials.gov study URL, or select **Explore synthetic example**.
+
+## What it does
+
+- **Separates statuses.** Overall recruitment status and individual site status are different registry fields, and the Lens keeps them apart.
+- **Shows the dates.** Verification date and last update posted appear separately, with a flag when verification is more than 12 months old.
+- **Makes gaps visible.** Missing, unknown and conflicting entries are flagged, each with the registry field it came from.
+- **Keeps the source.** Every report shows the official record, retrieval time, registry timestamp and rule version.
+- **Gives the same answer twice.** The checks are fixed rules. The same record and reference date give the same flags.
+
+## Who it is for
+
+Anyone who works with trial registry records and needs to know how complete and current a record is: researchers, research coordinators, librarians, students and data teams.
+
+## Save and export
+
+| Option | What you get |
+|---|---|
+| Save full record | The registry record as retrieved, with the retrieval time (UTC) in the file name. Can be imported again. |
+| Download inspection JSON | The flags, selected fields and provenance. Cannot be imported. |
+| Download all site rows CSV | Every site row, whatever country filter is selected. |
+| Print report | The current report, from your browser. |
+
+Saved records include any study contact details the registry publishes. Do not use them for marketing lists.
+
+**Import record JSON** opens a saved ClinicalTrials.gov v2 study record. It is processed in your browser, and its original retrieval date is not verified.
+
+## What it does not do
+
+The Lens is for information only. It is not medical advice, regulatory verification or eligibility determination, and it does not grade a study.
+
+- Records are reported by study sponsors and investigators. Dates in a record do not confirm that a study is open now.
+- The 12-month flag is a Lens rule, not a compliance finding. It is measured against the reference date, which defaults to today and can be fixed.
+- An overall status of Unknown does not establish whether a study is open or closed.
+- Something absent from a record may still exist. A record with no listed sites does not show that there are none.
+- Posted results do not show that a treatment works. Results not posted do not show noncompliance.
+- Month-only and year-only dates are treated as ranges, not given an invented day. Site rows are not deduplicated.
+
+Confirm participation details with the study team.
+
+## Data and privacy
+
+Live lookups go directly from your browser to the [ClinicalTrials.gov API](https://clinicaltrials.gov/data-about-studies/learn-about-api). Only the public study ID is sent. The Lens does not collect or store anything, and no registry data is bundled with it. Registry data is governed by the [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions). See also the [registry definitions](https://clinicaltrials.gov/policy/protocol-definitions).
+
+## Run it yourself
+
+Download this repository and open `index.html` in a modern browser. The synthetic example and import work offline; live lookups need internet. If your browser restricts local files, run this in the folder and open http://localhost:8080/:
+
+```sh
+python -m http.server 8080
+```
+
+The site is static, with no backend, API key or build step. To host your own copy, fork the repository and turn on GitHub Pages for `main` and `/ (root)`.
+
+To run the rule tests (Node.js 22 or later recommended, nothing to install):
 
 ```sh
 node tests/engine.test.cjs
 ```
 
-## Data and limitations
+## Feedback and contributions
 
-Live information is obtained directly from ClinicalTrials.gov, e.g. `/api/v2/studies/{nctId}`, with `/api/v2/version` for the registry data timestamp. Not collected or stored by Lens; the upstream service receives study requests. Source data is sponsor-reported; registry record dates do not confirm live availability, eligibility, clinical effectiveness, or authorization.
+Found a record the Lens reads badly, or a check you would like to see? [Open an issue](https://github.com/cabclinical/clinical-registry-lens/issues) with the NCT number and what you expected. For code changes, see [CONTRIBUTING.md](CONTRIBUTING.md). For security concerns, see [SECURITY.md](SECURITY.md).
 
-Data attribution, latest processing timestamp when available, retrieval time, transformation description and rule version are shown. No public registry dataset is bundled. Synthetic example is fabricated. Source code is MIT licensed; upstream data is governed by [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions). See [data definitions](https://clinicaltrials.gov/policy/protocol-definitions) and [API docs](https://clinicaltrials.gov/data-about-studies/learn-about-api). Do not use the registry for marketing contact lists.
+If the Lens is useful to you, a star helps others find it.
 
-The Lens review flag for verification greater than 12 months is a project-specific rule, not a compliance judgment. It is measured against the reference date, which defaults to today and can be set to a fixed date. Month/year-only dates use intervals, not invented days. Missing/unrecognized site status is explicitly shown; rows are not deduplicated. Recruitment overall and local are not conflated. An absence in a record does not establish absence in the real world. Results posted is a registry indicator, not proof of treatment effectiveness. Results not posted does not establish noncompliance. An overall status of Unknown is flagged for review with the last known status when the registry records one; it does not establish whether a study is open or closed.
+## Status, citation and license
 
-## Contributions
+v0.1.2, initial release candidate. See the [changelog](CHANGELOG.md).
 
-See CONTRIBUTING.md and SECURITY.md. Use synthetic reproducible examples. No patient-specific details. No confidential Cabimeryl tools or datasets.
-
-## License
-
-MIT (software only). See LICENSE.
+To cite the Lens, use **Cite this repository** on GitHub or [CITATION.cff](CITATION.cff). The software is [MIT licensed](LICENSE); the license does not cover registry data.
