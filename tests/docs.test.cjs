@@ -93,6 +93,14 @@ for (const f of pages)
     assert.ok(fs.existsSync(path.join(root, target)), `${f} links to a missing file: ${link}`);
     if (anchor) assert.ok(slugs(target).includes(anchor), `${f} links to a missing section: ${link}`);
   }
+// Both sites load the theme before their styles, so a page never flashes the wrong colours.
+for (const f of ['docs/index.html', 'index.html']) {
+  const html = read(f);
+  assert.ok(
+    html.indexOf('theme.js"></script>') > 0 && html.indexOf('theme.js') < html.indexOf('stylesheet'),
+    f,
+  );
+}
 // The documentation loads only its own files, and Docsify's files are exactly as published.
 for (const f of ['docs/index.html', 'index.html'])
   assert.doesNotMatch(read(f), /<(script|link|img)[^>]+(src|href)="(https?:)?\/\//, f);

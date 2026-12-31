@@ -29,6 +29,6 @@ Students and researchers first: anyone learning to read a trial record, or check
 
 ## Data and privacy
 
-Live lookups go directly from your browser to the [ClinicalTrials.gov API](https://clinicaltrials.gov/data-about-studies/learn-about-api). Only public study IDs are sent. The Lens does not collect or store anything, and no registry data is bundled with it. Registry data is governed by the [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions). See also the [registry definitions](https://clinicaltrials.gov/policy/protocol-definitions).
+Live lookups go directly from your browser to the [ClinicalTrials.gov API](https://clinicaltrials.gov/data-about-studies/learn-about-api). Only public study IDs are sent. The Lens collects nothing, and no registry data is bundled with it. If you choose the light or dark theme, that choice is kept in your browser. Registry data is governed by the [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions). See also the [registry definitions](https://clinicaltrials.gov/policy/protocol-definitions).
 
-The search on these documentation pages keeps a copy of the documentation text in your browser, so it can search without a server. It holds nothing about you or the studies you look up.
+The search on these pages keeps a copy of the guides in your browser, so it can search without a server. It holds nothing about you or the studies you look up.

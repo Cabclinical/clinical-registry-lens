@@ -6,7 +6,7 @@
 
 ClinicalRegistry Lens inspects public ClinicalTrials.gov study records using transparent, reproducible checks. It shows what a record says, what is missing, and what needs a closer look. An open-source project by [Cabimeryl Clinical](https://cabimeryl.com/).
 
-**[Try it live](https://cabclinical.github.io/clinical-registry-lens/)** · **[Read the documentation](https://cabclinical.github.io/clinical-registry-lens/docs/)**
+**[Try it live](https://cabclinical.github.io/clinical-registry-lens/)** · **[Guides](https://cabclinical.github.io/clinical-registry-lens/docs/)** · **[Glossary](https://cabclinical.github.io/clinical-registry-lens/docs/#/glossary)**
 
 It runs in your browser. No account, no installation, no tracking.
 
@@ -34,11 +34,12 @@ You can also enter any other NCT number or ClinicalTrials.gov study URL, or sele
 - **Shows what changed.** [Compare two versions](https://cabclinical.github.io/clinical-registry-lens/docs/#/compare) of a record, field by field.
 - **Works with an AI assistant.** The same checks run as an [MCP server](mcp/README.md) on your computer.
 
-## Documentation
+## Guides
 
 | Page | What it covers |
 |---|---|
 | [What each flag means](https://cabclinical.github.io/clinical-registry-lens/docs/#/flags) | Every flag in plain language, with links to the registry's definitions |
+| [Glossary](https://cabclinical.github.io/clinical-registry-lens/docs/#/glossary) | Key terms in a study record and in the Lens |
 | [Save and export](https://cabclinical.github.io/clinical-registry-lens/docs/#/save-and-export) | The files you can download |
 | [Data dictionary](https://cabclinical.github.io/clinical-registry-lens/docs/#/data-dictionary) | Every column and field in those files |
 | [Changelog](CHANGELOG.md) | What changed in each version |
@@ -55,13 +56,13 @@ The Lens is for information only. It is not medical advice, regulatory verificat
 
 ## Data and privacy
 
-Live lookups go directly from your browser to the [ClinicalTrials.gov API](https://clinicaltrials.gov/data-about-studies/learn-about-api). Only public study IDs are sent. The Lens does not collect or store anything, and no registry data is bundled with it. Registry data is governed by the [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions). See also the [registry definitions](https://clinicaltrials.gov/policy/protocol-definitions).
+Live lookups go directly from your browser to the [ClinicalTrials.gov API](https://clinicaltrials.gov/data-about-studies/learn-about-api). Only public study IDs are sent. The Lens collects nothing, and no registry data is bundled with it. If you choose the light or dark theme, that choice is kept in your browser. Registry data is governed by the [ClinicalTrials.gov terms](https://clinicaltrials.gov/terms-conditions). See also the [registry definitions](https://clinicaltrials.gov/policy/protocol-definitions).
 
 ## Run it yourself
 
 Download this repository and open `index.html` in a modern browser. The synthetic example and import work offline; live lookups need internet. The site is static, with no backend, API key or build step.
 
-If your browser restricts local files, or to read the documentation site, run this in the folder and open `http://localhost:8080/`:
+If your browser restricts local files, or to read the guides, run this in the folder and open `http://localhost:8080/`:
 
 ```sh
 python -m http.server 8080

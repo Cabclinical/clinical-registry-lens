@@ -21,6 +21,6 @@ Format the code before you commit: `npx prettier@3 --write .`
 
 Give any new flag an entry in `explain.js`, `docs/data-dictionary.md` and `tools/flags-page.cjs`, then run `node tools/flags-page.cjs` to update the flags page. Do the same after changing an explanation.
 
-## Documentation
+## Guides
 
-The [documentation site](https://cabclinical.github.io/clinical-registry-lens/docs/) shows the Markdown files in `docs`. Add a new page to `docs/_sidebar.md`. The AI assistant page and the changelog come from `mcp/README.md` and `CHANGELOG.md`, so edit those files instead. To see the site on your computer, run `python -m http.server 8080` in the main folder and open `http://localhost:8080/docs/`.
+The [guides](https://cabclinical.github.io/clinical-registry-lens/docs/) show the Markdown files in `docs`. Add a new page to `docs/_sidebar.md`. The AI assistant page and the changelog come from `mcp/README.md` and `CHANGELOG.md`, so edit those files instead. To see the site on your computer, run `python -m http.server 8080` in the main folder and open `http://localhost:8080/docs/`.

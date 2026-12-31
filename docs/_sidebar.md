@@ -1,6 +1,7 @@
 - **Start here**
   - [Overview](/)
   - [What each flag means](flags.md)
+  - [Glossary](glossary.md)
 - **Use the Lens**
   - [Check several studies](several-studies.md)
   - [Compare two versions](compare.md)

@@ -1,4 +1,4 @@
-// Settings for the documentation site. Docsify (docs/vendor) turns the Markdown files into pages.
+// Settings for the guides. Docsify (docs/vendor) turns the Markdown files into pages.
 window.$docsify = {
   name: 'ClinicalRegistry Lens',
   nameLink: '#/',
@@ -17,7 +17,7 @@ window.$docsify = {
 if (location.protocol === 'file:') {
   const link = document.createElement('a');
   link.href = 'https://cabclinical.github.io/clinical-registry-lens/docs/';
-  link.textContent = 'Read the documentation online';
+  link.textContent = 'Read the guides online';
   document
     .getElementById('app')
     .replaceChildren('These pages need a web server. ', link, ', or open the .md files in this folder.');

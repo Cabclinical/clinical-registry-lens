@@ -1,12 +1,55 @@
 :root {
-  --navy: #142739;
+  color-scheme: light;
+  --bg: #f4f6f8;
+  --surface: #fff;
+  --quiet: #edf2f6;
   --ink: #172b40;
   --muted: #536579;
   --line: #dbe3eb;
-  --coral: #c66d5a;
-  --bg: #f4f6f8;
+  --field-line: #bac8d3;
+  --link: #1f647c;
+  --header: #142739;
+  --button: #142739;
+  --button-ink: #fff;
+  --eyebrow: #a75443;
+  --focus: #c66d5a;
   --teal: #15675e;
   --amber: #8a5c18;
+  --error: #a23532;
+  --missing: #4f6072;
+  --known-bg: #e4f2ed;
+  --review-bg: #fff0d8;
+  --missing-bg: #edf0f3;
+  --changed-bg: #fff6e6;
+  --shadow: #172b4007;
+}
+/* Dark theme. Printed pages always use the light one. */
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1a25;
+    --surface: #182735;
+    --quiet: #223444;
+    --ink: #e4ebf1;
+    --muted: #a7b6c3;
+    --line: #2d4051;
+    --field-line: #5b7286;
+    --link: #8ecbe0;
+    --header: #0a131c;
+    --button: #dfe8ef;
+    --button-ink: #142739;
+    --eyebrow: #eda592;
+    --focus: #e8907a;
+    --teal: #83d3c3;
+    --amber: #f2c57f;
+    --error: #f5a8a2;
+    --missing: #bccad6;
+    --known-bg: #173a36;
+    --review-bg: #41311a;
+    --missing-bg: #2a3c4c;
+    --changed-bg: #3a2e1a;
+    --shadow: #0000;
+  }
 }
 * {
   box-sizing: border-box;
@@ -22,7 +65,7 @@ body {
     sans-serif;
 }
 a {
-  color: #1f647c;
+  color: var(--link);
 }
 button,
 input,
@@ -42,7 +85,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 .file:focus-within {
-  outline: 3px solid #c66d5a;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .skip {
@@ -52,7 +95,7 @@ select:focus-visible,
 .skip:focus {
   left: 10px;
   top: 10px;
-  background: #fff;
+  background: var(--surface);
   padding: 10px;
   z-index: 99;
 }
@@ -62,7 +105,7 @@ select:focus-visible,
   padding: 0 26px;
 }
 header {
-  background: var(--navy);
+  background: var(--header);
   color: #fff;
 }
 .mast {
@@ -90,25 +133,111 @@ header {
   letter-spacing: 1.2px;
   color: #aec0cb;
 }
-.rings {
-  width: 37px;
-  height: 37px;
-  position: relative;
+.logo {
+  width: 38px;
+  height: 38px;
   flex: none;
 }
-.rings:before,
-.rings:after {
+.help {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.help a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 14px;
+  background: #fff;
+  color: #142739;
+  font-size: 15px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.help a:hover {
+  background: #dfe8ef;
+}
+.theme {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 64px;
+  height: 36px;
+  margin-left: 6px;
+  padding: 0;
+  border: 1px solid #8fa6b8;
+  border-radius: 18px;
+  background: #e6e9f2;
+}
+/* A larger area to tap than the switch itself. */
+.theme:after {
   content: "";
   position: absolute;
-  inset: 3px 10px 3px 0;
-  border: 2px solid #e7b5a7;
-  border-radius: 50%;
-  transform: rotate(25deg);
+  inset: -5px;
 }
-.rings:after {
-  inset: 3px 0 3px 10px;
-  border-color: #b6d6da;
-  transform: rotate(-25deg);
+.theme span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #142739;
+}
+.theme svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+.theme .moon,
+[data-theme="dark"] .theme .sun {
+  display: none;
+}
+[data-theme="dark"] .theme {
+  background: #24384a;
+}
+[data-theme="dark"] .theme span {
+  left: 30px;
+}
+[data-theme="dark"] .theme .moon {
+  display: block;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme span {
+    transition: left 0.15s;
+  }
+}
+.github {
+  display: inline-block;
+  padding: 4px;
+  margin: -4px 0;
+  vertical-align: middle;
+  color: var(--ink);
+}
+.github svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  fill: currentColor;
+}
+@media (max-width: 600px) {
+  header .mast {
+    flex-wrap: wrap;
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .help {
+    width: 100%;
+  }
+  .help a {
+    flex: 1;
+  }
 }
 .version {
   white-space: nowrap;
@@ -121,7 +250,7 @@ header {
   font-weight: 750;
   letter-spacing: 1.5px;
   font-size: 12px;
-  color: #a75443;
+  color: var(--eyebrow);
 }
 .hero h1 {
   font-size: clamp(42px, 6vw, 66px);
@@ -156,11 +285,11 @@ p {
 }
 .card,
 .panel {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 13px;
   padding: 23px;
-  box-shadow: 0 4px 18px #172b4007;
+  box-shadow: 0 4px 18px var(--shadow);
   margin-bottom: 15px;
 }
 .lookup {
@@ -178,11 +307,11 @@ label {
 input,
 select {
   width: 100%;
-  border: 1px solid #bac8d3;
+  border: 1px solid var(--field-line);
   border-radius: 7px;
   min-height: 43px;
   padding: 9px 12px;
-  background: white;
+  background: var(--surface);
   color: var(--ink);
   min-width: 0;
 }
@@ -200,9 +329,9 @@ button,
   gap: 5px;
   padding: 9px 14px;
   border-radius: 7px;
-  border: 1px solid var(--navy);
-  color: #fff;
-  background: var(--navy);
+  border: 1px solid var(--button);
+  color: var(--button-ink);
+  background: var(--button);
   font-weight: 650;
   font-size: 14px;
   white-space: nowrap;
@@ -210,9 +339,9 @@ button,
 }
 .outline,
 .file {
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
-  border: 1px solid #c3d0dc;
+  border: 1px solid var(--field-line);
 }
 .buttonlink[hidden] {
   display: none;
@@ -252,7 +381,7 @@ button,
 #message.error,
 #cMessage.error,
 #sMessage.error {
-  color: #a23532;
+  color: var(--error);
 }
 .sectionhead {
   display: flex;
@@ -276,7 +405,7 @@ button,
 .metric {
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: white;
+  background: var(--surface);
   padding: 15px;
   min-width: 0;
 }
@@ -309,18 +438,18 @@ button,
   font-size: 12px;
   font-weight: 700;
   color: var(--teal);
-  background: #e4f2ed;
+  background: var(--known-bg);
   border-radius: 16px;
   padding: 5px 10px;
   align-self: start;
 }
 .badge.review {
   color: var(--amber);
-  background: #fff0d8;
+  background: var(--review-bg);
 }
 .badge.missing {
-  background: #edf0f3;
-  color: #4f6072;
+  background: var(--missing-bg);
+  color: var(--missing);
 }
 .flag p {
   margin: 0;
@@ -391,7 +520,7 @@ table {
   font-size: 14px;
 }
 th {
-  background: #edf2f6;
+  background: var(--quiet);
   color: var(--muted);
   position: sticky;
   top: 0;
@@ -488,7 +617,7 @@ fieldset .note {
   height: 18px;
   min-height: 0;
   flex: none;
-  accent-color: var(--navy);
+  accent-color: var(--link);
 }
 .pairof {
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
@@ -522,7 +651,7 @@ fieldset .note {
   margin-top: 3px;
 }
 .changetable .after {
-  background: #fff6e6;
+  background: var(--changed-bg);
 }
 details {
   border-top: 1px solid var(--line);
@@ -565,16 +694,16 @@ summary {
 }
 textarea {
   width: 100%;
-  border: 1px solid #bac8d3;
+  border: 1px solid var(--field-line);
   border-radius: 7px;
   padding: 11px 12px;
   font: inherit;
   color: var(--ink);
-  background: #fff;
+  background: var(--surface);
   resize: vertical;
 }
 textarea:focus-visible {
-  outline: 3px solid #c66d5a;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 .box {
@@ -590,7 +719,7 @@ textarea:focus-visible {
   display: inline;
   border: 0;
   background: none;
-  color: #1f647c;
+  color: var(--link);
   padding: 4px 0;
   font-weight: 650;
   text-decoration: underline;
@@ -633,7 +762,7 @@ textarea:focus-visible {
   margin-top: 3px;
 }
 .warn {
-  background: #fff6e6;
+  background: var(--changed-bg);
   border-radius: 8px;
   padding: 12px 16px;
   margin-bottom: 14px;
@@ -656,7 +785,7 @@ textarea:focus-visible {
   margin: 12px 0 8px;
 }
 .cells > div {
-  background: #fff6e6;
+  background: var(--changed-bg);
   border-radius: 8px;
   padding: 11px 13px;
   font-size: 14px;
@@ -845,7 +974,7 @@ textarea:focus-visible {
     display: none !important;
   }
   body {
-    background: white;
+    background: var(--surface);
   }
   .wrap {
     max-width: none;
