@@ -1,0 +1,2 @@
+# Third-party files are kept exactly as published.
+docs/vendor/* -text
