@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+- Guides with search, including a page that explains every flag, and a glossary of 42 key terms. Both have a button in the header.
+- Light and dark theme, with a switch in the header. It follows your computer until you choose.
+- New logo.
+- Fixed: the header on a phone has space above and below the text.
+- Shorter README. The detail is now in the guides.
+- Code reformatted so it is easier to read. The checks and the page work as before.
+
 ## 0.5.0
 - "What this means" beside every flag: what the entry is, why it is flagged and what it does not tell you, with links to the registry's definitions. "Explain every flag" opens them all.
 - Fixed: changing the reference date now updates the flags on screen at once. Before, the page could show one date while the flags used another. The 12-month flag names the date it used, on screen and in print.

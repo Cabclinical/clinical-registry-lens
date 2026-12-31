@@ -1,0 +1,17 @@
+- **Start here**
+  - [Overview](/)
+  - [What each flag means](flags.md)
+  - [Glossary](glossary.md)
+- **Use the Lens**
+  - [Check several studies](several-studies.md)
+  - [Compare two versions](compare.md)
+  - [Save and export](save-and-export.md)
+  - [Use it with an AI assistant](ai-assistant.md)
+- **Reference**
+  - [Data dictionary](data-dictionary.md)
+  - [What it does not do](limits.md)
+  - [How to cite](cite.md)
+  - [Changelog](changelog.md)
+- **Links**
+  - [Open the Lens](https://cabclinical.github.io/clinical-registry-lens/)
+  - [Source code](https://github.com/Cabclinical/clinical-registry-lens)

@@ -30,7 +30,10 @@
     }
   },
   "tools": [
-    { "name": "inspect_studies", "description": "Check up to 20 current records for gaps, old dates and conflicts." },
+    {
+      "name": "inspect_studies",
+      "description": "Check up to 20 current records for gaps, old dates and conflicts."
+    },
     { "name": "save_study_records", "description": "Save dated copies of study records on this computer." },
     { "name": "list_saved_records", "description": "List the records saved on this computer." },
     { "name": "check_for_changes", "description": "Compare saved records with the current ones." },
