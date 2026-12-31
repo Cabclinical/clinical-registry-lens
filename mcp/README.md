@@ -27,7 +27,7 @@ To keep saved records somewhere else, set the `LENS_FOLDER` environment variable
 
 ## What to ask
 
-- "Use ClinicalRegistry Lens to check NCT04577352 and NCT02374840."
+- "Use ClinicalRegistry Lens to check NCT02374840 and NCT04577352."
 - "Save both of those studies so I can follow them."
 - "What changed in the studies I follow?"
 
@@ -42,6 +42,22 @@ To keep saved records somewhere else, set the `LENS_FOLDER` environment variable
 | `compare_saved_records` | Compares two saved copies of the same study |
 
 Files from **Save full record** on the web page work too. Move them into the Lens folder and keep their names.
+
+## Same rules as the web page
+
+The server runs the same rule files as the web page: `engine.js`, `compare.js` and `batch.js`. The same record and reference date give the same flags. Two things differ:
+
+- The server lists every flag. The web page's table for several studies counts only those marked "review needed", and notes "not recorded" entries separately.
+- The server gives the full text of each flag. The web page shows a short line with an explanation, and keeps the full text in the inspection JSON.
+
+To check this yourself, run the tests from the main folder. They need Node.js 22 or later and no internet:
+
+```sh
+node tests/engine.test.cjs
+node tests/compare.test.cjs
+node tests/batch.test.cjs
+node tests/mcp.test.cjs
+```
 
 ## Good to know
 

@@ -9,15 +9,17 @@ function clear(){++run;records=[];retrieved=checked=changes=null;$('sReport').hi
 
 async function current(ids){
  // One request for the whole set. Records with results can be large, so it is given longer than a single lookup.
- const data=await getJSON('https://clinicaltrials.gov'+LensBatch.requestPath(ids),60000),retrievedAt=new Date().toISOString();
- if(!Array.isArray(data?.studies))throw Error('The registry sent an answer the Lens does not recognize.');
+ // If it fails, no study was checked, and the message says so.
+ let data;try{data=await getJSON('https://clinicaltrials.gov'+LensBatch.requestPath(ids),60000);if(!Array.isArray(data?.studies))throw Error(Lens.requestProblem('unreadable'))}
+ catch(e){throw Error(e.message+(ids.length===1?' The study was not checked.':' None of the '+ids.length+' studies was checked.'))}
+ const retrievedAt=new Date().toISOString();
  let dataTimestamp=null;try{const v=await getJSON('https://clinicaltrials.gov/api/v2/version');if(typeof v.dataTimestamp==='string')dataTimestamp=v.dataTimestamp}catch{}
  return {records:data.studies,retrievedAt,dataTimestamp};
 }
 // Runs one task at a time and ignores an answer that arrives after a newer request.
 async function work(task){
  const mine=run;$('sSubmit').disabled=true;say('Retrieving the current records…');
- try{await task(()=>mine===run)}catch(e){if(mine===run)say(e.name==='AbortError'?'Registry request timed out. Try again.':e.message,true)}
+ try{await task(()=>mine===run)}catch(e){if(mine===run)say(e.message,true)}
  finally{if(mine===run)$('sSubmit').disabled=false}
 }
 $('sIds').oninput=()=>{
@@ -79,7 +81,7 @@ function showTable(r){
   const tr=el('tr'),th=el('th'),td=el('td'),notes=LensBatch.review(s),gaps=s.flags.length-notes.length;th.scope='row';
   th.append(link(s.nctId,()=>{
    ++active;$('fetch').disabled=false;
-   render(s);fullRecord=retrieved?rawOf(s.nctId):null;$('saveRecord').disabled=!fullRecord;$('saveNote').hidden=!fullRecord;
+   render(s,rawOf(s.nctId));fullRecord=retrieved?rawOf(s.nctId):null;$('saveRecord').disabled=!fullRecord;$('saveNote').hidden=!fullRecord;
    msg('Opened from your set. Select “Check several studies” to go back.');openMode('inspect');$('report').scrollIntoView();
   }),el('small',show(s.title)));
   if(notes.length)td.append(el('b',count(notes.length,'flag','flags')),el('small',notes.join('; ')));else td.append('No review flags');
@@ -112,6 +114,6 @@ function demo(later){
  const make=(n,letter,state,verified,posted,results,site,count)=>({protocolSection:{identificationModule:{nctId:'NCT0000000'+n,briefTitle:'Synthetic study '+letter},statusModule:{overallStatus:state,statusVerifiedDate:verified,lastUpdatePostDateStruct:{date:posted}},sponsorCollaboratorsModule:{leadSponsor:{name:'Fictional research organization'}},designModule:{studyType:'INTERVENTIONAL',phases:['PHASE2'],enrollmentInfo:{count,type:later&&n===1?'ACTUAL':'ESTIMATED'}},contactsLocationsModule:{locations:[{facility:'Example Research Centre '+letter,city:'Toronto',country:'Canada',status:site}]}},hasResults:results});
  return [later?make(1,'A','ACTIVE_NOT_RECRUITING','2026-11','2026-11-20',false,'ACTIVE_NOT_RECRUITING',180):make(1,'A','RECRUITING','2026-11','2026-11-02',false,'RECRUITING',240),make(2,'B','UNKNOWN','2023-02','2023-02-10',false,'NOT_YET_RECRUITING',60),make(3,'C','RECRUITING','2026-08','2026-08-15',false,'COMPLETED',90),later?make(5,'D','COMPLETED','2026-11','2026-11-28',true,'COMPLETED',120):make(5,'D','COMPLETED','2024-05','2024-05-30',false,'COMPLETED',120)];
 }
-$('sDemo').onclick=()=>{clear();showTable(LensBatch.inspectAll(['NCT00000001','NCT00000002','NCT00000003','NCT00000004','NCT00000005'],demo(false),{asOf:'2026-12-30',mode:'synthetic'}));say('Synthetic example loaded. No actual trial data.')};
+$('sDemo').onclick=()=>{clear();records=demo(false);showTable(LensBatch.inspectAll(['NCT00000001','NCT00000002','NCT00000003','NCT00000004','NCT00000005'],records,{asOf:'2026-12-30',mode:'synthetic'}));say('Synthetic example loaded. No actual trial data.')};
 $('sDemoChanges').onclick=()=>{clear();showChanges(LensBatch.compareAll(demo(false),demo(true),{earlierSource:{source:'synthetic'},laterSource:{source:'synthetic'}}),null);say('Synthetic example loaded. No actual trial data.')};
 })();

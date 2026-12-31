@@ -14,3 +14,5 @@ jobs:
       - run: node tests/compare.test.cjs
       - run: node tests/batch.test.cjs
       - run: node tests/mcp.test.cjs
+      - run: node tests/explain.test.cjs
+      - run: node tests/docs.test.cjs

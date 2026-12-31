@@ -23,6 +23,8 @@ assert.equal(inspect(unk).flags.some(f=>f.code==='OVERALL_STATUS'),false);assert
 delete unk.protocolSection.statusModule.lastKnownStatus;assert.match(inspect(unk).flags.find(f=>f.code==='OVERALL_STATUS_UNKNOWN').detail,/No last known status is recorded/);
 assert.equal(inspect(base).flags.some(f=>f.code==='OVERALL_STATUS_UNKNOWN'),false);
 assert.equal(lens.recordFileName('NCT12345678','2026-12-30T15:04:05.678Z'),'NCT12345678-record-20261230T150405Z.json');
+// Requests that fail each get their own plain message.
+const problems=[429,404,503,400,'timeout','unreadable','offline'].map(lens.requestProblem);assert.equal(new Set(problems).size,7);assert.ok(problems.every(m=>m.includes('ClinicalTrials.gov')&&!m.includes('undefined')));assert.match(problems[0],/limiting requests.*429.*Wait a minute/);
 // The version shown on the page and in the citation file matches the rule version.
 const read=f=>require('node:fs').readFileSync(require('node:path').join(__dirname,'..',f),'utf8');
 assert.ok(read('index.html').includes('v'+lens.VERSION+' '));assert.ok(read('CITATION.cff').includes('version: '+lens.VERSION));assert.ok(read('CHANGELOG.md').includes('## '+lens.VERSION));

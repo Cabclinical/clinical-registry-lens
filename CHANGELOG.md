@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0
+- "What this means" beside every flag: what the entry is, why it is flagged and what it does not tell you, with links to the registry's definitions. "Explain every flag" opens them all.
+- Fixed: changing the reference date now updates the flags on screen at once. Before, the page could show one date while the flags used another. The 12-month flag names the date it used, on screen and in print.
+- Fixed: the "Skip to content" link no longer switches to the first screen.
+- Fixed: the site table is readable on a phone, and a printed report no longer leaves most of the first page empty.
+- Comparisons start with one line of totals: added, no longer listed and changed.
+- Clear messages when ClinicalTrials.gov limits requests, does not answer, has a fault or cannot be reached. If a set request fails, the page says that no study was checked.
+- Security policy that lets the page run only its own files and connect only to ClinicalTrials.gov. Message for browsers without JavaScript. Better labels for screen readers.
+- The version number is now in the footer.
+- New synthetic example, showing four kinds of flag.
+- Data dictionary, matching rules, how to cite, MCP quick start and a "Report a bad read" form.
+- The checks and comparison rules are the same as in 0.4.0. Each flag's full text is unchanged in downloads and in the MCP server.
+
 ## 0.4.0
 - MCP server, so an AI assistant can run the Lens checks on your own computer: inspect up to 20 studies, save dated records, and see what changed since.
 - The web page works as in 0.3.0, and the checks and comparison rules are the same.

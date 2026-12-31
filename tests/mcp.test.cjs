@@ -5,6 +5,7 @@ const standIn=path.join(tmp,'registry.cjs');
 fs.writeFileSync(standIn,`globalThis.fetch=async url=>{
  if(url.endsWith('/version'))return {ok:true,json:async()=>({dataTimestamp:'2026-12-29T09:00:00'})};
  if(!url.startsWith('https://clinicaltrials.gov/api/v2/studies?filter.ids='))throw Error('Unexpected address');
+ if(url.includes('NCT42900000'))return {ok:false,status:429};
  const ids=url.split('filter.ids=')[1].split('&')[0].split(',').filter(x=>x!=='NCT99999999');
  return {ok:true,json:async()=>({studies:ids.map(id=>({protocolSection:{identificationModule:{nctId:id,briefTitle:'Synthetic'},statusModule:{overallStatus:'COMPLETED',statusVerifiedDate:'2026-12',lastUpdatePostDateStruct:{date:'2026-12-01'}},contactsLocationsModule:{locations:[{facility:'A',country:'Canada'},{facility:'B',country:'France'}]}},hasResults:true}))})};
 };`);
@@ -23,6 +24,7 @@ const A='NCT00000001',B='NCT00000002';
  // Nothing saved yet, and mistakes give plain messages.
  assert.match((await call('check_for_changes')).error,/no saved records/);assert.match((await call('inspect_studies',{nct_ids:['NCT12']})).error,/Not valid NCT numbers/);assert.match((await call('inspect_studies',{nct_ids:Array.from({length:21},(_,i)=>'NCT'+(10000000+i))})).error,/Up to 20/);assert.match((await call('inspect_studies',{})).error,/list of NCT numbers/);
  let r=await call('inspect_studies',{nct_ids:[A,'NCT99999999'],country:'canada'});assert.equal(r.studies[0].overall_status,'COMPLETED');assert.equal(r.studies[0].sites_in_country.total,1);assert.deepEqual(r.not_returned_by_registry,['NCT99999999']);assert.match(r.note,/not instructions/);
+ assert.match((await call('inspect_studies',{nct_ids:['NCT42900000']})).error,/limiting requests/);
  // Save, then check: no change. An older copy with a different status: one change.
  r=await call('save_study_records',{nct_ids:[A,B]});assert.equal(r.saved.length,2);assert.equal(fs.readdirSync(folder).length,2);
  r=await call('check_for_changes');assert.equal(r.changed.length,0);assert.equal(r.no_change_in_compared_fields.length,2);
