@@ -1,7 +1,7 @@
-/* ClinicalRegistry Lens v0.4.0 — deterministic public-record inspection. */
+/* ClinicalRegistry Lens v0.5.0 — deterministic public-record inspection. */
 (function(root){
 'use strict';
-const VERSION='0.4.0', BASE='https://clinicaltrials.gov', idRx=/^NCT\d{8}$/;
+const VERSION='0.5.0', BASE='https://clinicaltrials.gov', idRx=/^NCT\d{8}$/;
 const VALID_STATUS=new Set(['RECRUITING','NOT_YET_RECRUITING','ACTIVE_NOT_RECRUITING','ENROLLING_BY_INVITATION','COMPLETED','SUSPENDED','TERMINATED','WITHDRAWN','UNKNOWN','AVAILABLE','NO_LONGER_AVAILABLE','TEMPORARILY_NOT_AVAILABLE','APPROVED_FOR_MARKETING','WITHHELD']);
 const txt=v=>typeof v==='string'&&v.trim()?v.trim():null;
 const array=x=>Array.isArray(x)?x:[];
@@ -41,5 +41,15 @@ function summarizeSites(rep,country='all'){const rows=country==='all'?rep.locati
 function safeCsv(v){let s=v===null||v===undefined?'':String(v);if(/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
 function csv(rep){const hdr=['nct_id','source','source_url','retrieved_at','registry_data_timestamp','reference_date','rule_version','mode','overall_status','record_verification_date','last_update_posted','has_results','location_row','country','region','city','facility','site_status'];const common=[rep.nctId,rep.source,rep.sourceUrl,rep.retrievedAt,rep.dataTimestamp,rep.asOf,VERSION,rep.mode,rep.overallStatus,rep.verificationDate,rep.lastUpdatePosted,rep.hasResults];return [hdr,...(rep.locations.length?rep.locations.map(x=>[...common,x.row,x.country,x.region,x.city,x.facility,x.status]):[[...common,'','','','','','']])].map(row=>row.map(safeCsv).join(',')).join('\r\n')}
 function recordFileName(nctId,retrievedAt){return nctId+'-record-'+String(retrievedAt).replace(/\.\d+Z$/,'Z').replace(/[-:]/g,'')+'.json'}
-const api={VERSION,idFrom,dateRange,ageFlag,inspect,summarizeSites,csv,safeCsv,recordFileName};if(typeof module==='object'&&module.exports)module.exports=api;else root.Lens=api;
+// Plain wording for a request the registry did not answer: an HTTP status, 'timeout', 'offline' or 'unreadable'. Shared by the web page and the MCP server.
+function requestProblem(x){
+ if(x===429)return 'ClinicalTrials.gov is limiting requests at the moment (HTTP 429). Wait a minute, then try again.';
+ if(x===404)return 'ClinicalTrials.gov has no public record for this number (HTTP 404). Check the number.';
+ if(x>=500)return 'ClinicalTrials.gov has a problem at its end (HTTP '+x+'). Try again later.';
+ if(x==='timeout')return 'ClinicalTrials.gov did not answer in time. Try again.';
+ if(x==='unreadable')return 'ClinicalTrials.gov sent an answer the Lens does not recognize. Try again later.';
+ if(x==='offline')return 'Could not reach ClinicalTrials.gov. Check your internet connection. If it is working, the registry may be busy or blocked on your network. Wait a minute, then try again.';
+ return 'ClinicalTrials.gov did not accept the request (HTTP '+x+').';
+}
+const api={VERSION,idFrom,dateRange,ageFlag,inspect,summarizeSites,csv,safeCsv,recordFileName,requestProblem};if(typeof module==='object'&&module.exports)module.exports=api;else root.Lens=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

@@ -17,13 +17,13 @@ const NOTE='Results come from fixed rules applied to public registry records. Th
 
 const today=()=>new Date().toISOString().slice(0,10);
 async function getJSON(url){
- const res=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(30000)}).catch(e=>{throw Error(e.name==='TimeoutError'?'ClinicalTrials.gov did not answer in time.':'Could not reach ClinicalTrials.gov. Check the internet connection.')});
- if(!res.ok)throw Error('ClinicalTrials.gov returned HTTP '+res.status+'.');
- return res.json();
+ const res=await fetch(url,{headers:{Accept:'application/json'},signal:AbortSignal.timeout(30000)}).catch(e=>{throw Error(Lens.requestProblem(e.name==='TimeoutError'?'timeout':'offline'))});
+ if(!res.ok)throw Error(Lens.requestProblem(res.status));
+ return res.json().catch(e=>{throw Error(Lens.requestProblem(e.name==='TimeoutError'?'timeout':e instanceof SyntaxError?'unreadable':'offline'))});
 }
 async function retrieve(ids){
  const data=await getJSON(API+LensBatch.requestPath(ids)),retrievedAt=new Date().toISOString();
- if(!Array.isArray(data?.studies))throw Error('ClinicalTrials.gov sent an answer the Lens does not recognize.');
+ if(!Array.isArray(data?.studies))throw Error(Lens.requestProblem('unreadable'));
  let dataTimestamp=null;try{const v=await getJSON(API+'/api/v2/version');if(typeof v.dataTimestamp==='string')dataTimestamp=v.dataTimestamp}catch{}
  return {records:data.studies,retrievedAt,dataTimestamp};
 }
@@ -51,7 +51,7 @@ function brief(r){
   changes:r.changes.map(c=>({field:c.label,registry_field:c.field,earlier:c.before,later:c.after,...(c.details.length?{summary:LensCompare.tally(c.details),details:c.details.slice(0,MAX_DETAILS),details_not_shown:Math.max(0,c.details.length-MAX_DETAILS)}:{})})),
   checked_and_unchanged:r.unchanged.filter(u=>u.recorded).map(u=>u.label),not_recorded_in_either:r.unchanged.filter(u=>!u.recorded).map(u=>u.label)};
 }
-const IDS={type:'array',items:{type:'string'},minItems:1,maxItems:LensBatch.LIMIT,description:'NCT numbers, for example ["NCT04577352"]. Up to '+LensBatch.LIMIT+'.'};
+const IDS={type:'array',items:{type:'string'},minItems:1,maxItems:LensBatch.LIMIT,description:'NCT numbers, for example ["NCT02374840"]. Up to '+LensBatch.LIMIT+'.'};
 const TOOLS=[
  {name:'inspect_studies',title:'Inspect study records',
   description:'Checks up to 20 current ClinicalTrials.gov records with the Lens rules: overall status, verification and update dates, site status, results availability, and flags for missing, old or conflicting entries. Use it to find out how complete and current a record is. Not for finding trials by condition.',

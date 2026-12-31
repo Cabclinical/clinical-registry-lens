@@ -37,7 +37,7 @@ $('compareForm').onsubmit=async e=>{
   render(LensCompare.compare(first.raw,b.raw,first.source,b.source));
   if(b.source.source==='live'){liveRecord=b.raw;$('cSave').hidden=false}
   say('Comparison ready.');
- }catch(e){if(mine===run)say((e.name==='AbortError'?'Registry request timed out.':e.message),true)}
+ }catch(e){if(mine===run)say(e.message,true)}
  finally{if(mine===run)$('cSubmit').disabled=false}
 };
 $('cDemo').onclick=()=>{
@@ -64,6 +64,7 @@ function render(r){
   const c=el('div',undefined,'metric');c.append(el('div',label,'label'),el('strong','Update posted '+show(v.lastUpdatePosted).toLowerCase()),el('small',SOURCE[v.source](v)+' · Verified '+show(v.verificationDate).toLowerCase()));return c}));
  $('cNotes').replaceChildren(...r.notes.map(x=>{const d=el('div',undefined,'flag'),b=el('span','review needed','badge review');d.append(b,el('p',x));return d}));
  $('cHeadBefore').textContent=known?'Earlier':'First';$('cHeadAfter').textContent=known?'Later':'Second';
+ $('cTotals').textContent=n?'In total: '+LensCompare.summary(r)+'.':'';
  $('cTable').hidden=!n;
  $('cRows').replaceChildren(...r.changes.map(c=>{
   const tr=el('tr'),th=el('th'),before=el('td',show(c.before)),after=el('td',undefined,'after');

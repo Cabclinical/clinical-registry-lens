@@ -23,6 +23,10 @@ assert.deepEqual(get(r,'SECONDARY_ENDPOINTS').details.map(d=>d.kind),['removed',
 r=c.compare(make(),later(p=>{p.outcomesModule.primaryOutcomes.unshift({measure:'Walking distance',timeFrame:'52 weeks'})}));assert.deepEqual(get(r,'PRIMARY_ENDPOINTS').details.map(d=>[d.kind,d.after]),[['added','Walking distance (time frame: 52 weeks)']]);
 // Moving an endpoint from primary to secondary shows in both lists.
 r=c.compare(make(),later(p=>{p.outcomesModule.secondaryOutcomes.push(p.outcomesModule.primaryOutcomes.pop())}));assert.deepEqual(codes(r),['PRIMARY_ENDPOINTS','SECONDARY_ENDPOINTS']);assert.equal(get(r,'PRIMARY_ENDPOINTS').after,null);
+// The overall line counts every entry reported, once each, and matches the rows of the changes CSV.
+r=c.compare(make(),later(p=>{p.statusModule.overallStatus='COMPLETED';const o=p.outcomesModule;o.primaryOutcomes[0].timeFrame='24 weeks';o.primaryOutcomes[0].description='New';o.secondaryOutcomes[0].measure='Number of falls';p.contactsLocationsModule.locations.pop()}));
+assert.deepEqual(c.totals(r),{added:1,removed:2,changed:3});assert.equal(c.summary(r),'1 added, 2 no longer listed, 3 changed');assert.equal(c.csv(r).split('\r\n').filter(l=>/^"[^"]*","[^"]*","[^"]*","(added|removed|changed)"/.test(l)).length,6);
+assert.equal(c.summary(c.compare(make(),make())),'');
 // Eligibility: line changes are found; order and spacing are ignored.
 r=c.compare(make(),later(p=>{p.eligibilityModule.eligibilityCriteria='Inclusion Criteria:\r\n* A\r\n*  C'}));assert.deepEqual(get(r,'CRITERIA').details.map(d=>[d.kind,d.item]),[['removed','* B'],['added','* C']]);
 assert.deepEqual(codes(c.compare(make(),later(p=>{p.eligibilityModule.eligibilityCriteria='Inclusion Criteria:\n* B\n\n\n* A '}))),[]);

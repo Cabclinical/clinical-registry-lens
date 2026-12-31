@@ -122,6 +122,13 @@ function tally(details){
  const n=k=>details.filter(d=>d.kind===k).length;
  return [['removed','no longer listed'],['added','added'],['changed','changed']].filter(([k])=>n(k)).map(([k,w])=>n(k)+' '+w).join(', ');
 }
+// Every entry a comparison reports, counted as it is listed on screen and in the changes CSV.
+function totals(r){
+ const n={added:0,removed:0,changed:0};
+ for(const c of r.changes){if(!c.details.length)n.changed++;for(const d of c.details)n[d.kind]++}
+ return n;
+}
+const summary=r=>{const n=totals(r);return [['added','added'],['removed','no longer listed'],['changed','changed']].filter(([k])=>n[k]).map(([k,w])=>n[k]+' '+w).join(', ')};
 function csvAll(results,missing=[]){
  const hdr=['nct_id','field','registry_field','change','item','part','earlier','later','earlier_last_update_posted','later_last_update_posted','earlier_source','later_source','earlier_retrieved_at','later_retrieved_at','version_order','rule_version'];
  const rows=[];
@@ -137,6 +144,6 @@ function csvAll(results,missing=[]){
  return [hdr,...rows].map(row=>row.map(Lens.safeCsv).join(',')).join('\r\n');
 }
 const csv=r=>csvAll([r]);
-const api={compare,csv,csvAll,tally,retrievedFromName};
+const api={compare,csv,csvAll,tally,totals,summary,retrievedFromName};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.LensCompare=api;
 })(typeof globalThis!=='undefined'?globalThis:this);

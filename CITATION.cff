@@ -3,6 +3,8 @@ message: "If you use this software, please cite it using this metadata."
 title: "ClinicalRegistry Lens"
 authors:
   - name: "Cabimeryl Clinical"
-version: 0.4.0
+version: 0.5.0
+repository-code: "https://github.com/Cabclinical/clinical-registry-lens"
+url: "https://cabclinical.github.io/clinical-registry-lens/"
 license: MIT
 type: software
