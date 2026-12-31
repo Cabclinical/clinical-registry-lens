@@ -6,7 +6,7 @@
 
 ClinicalRegistry Lens inspects public ClinicalTrials.gov study records using transparent, reproducible checks. It shows what a record says, what is missing, and what needs a closer look. An open-source project by [Cabimeryl Clinical](https://cabimeryl.com/).
 
-### [Try it live](https://cabclinical.github.io/clinical-registry-lens/)
+**[Try it live](https://cabclinical.github.io/clinical-registry-lens/)** · **[Read the documentation](https://cabclinical.github.io/clinical-registry-lens/docs/)**
 
 It runs in your browser. No account, no installation, no tracking.
 
@@ -23,51 +23,6 @@ It runs in your browser. No account, no installation, no tracking.
 
 You can also enter any other NCT number or ClinicalTrials.gov study URL, or select **Explore synthetic example**.
 
-## Check up to 20 studies
-
-Open **[Check several studies](https://cabclinical.github.io/clinical-registry-lens/#set)** and paste up to 20 NCT numbers. One table shows each study's status, verification date, results availability and anything to review. Any study the registry does not return is named.
-
-**Save this set** keeps all the records in one file. Open that file later and the Lens gets the current records and shows which studies changed.
-
-## Compare two versions
-
-Open **[Compare two versions](https://cabclinical.github.io/clinical-registry-lens/#compare)** to see what changed in a study record. Compare a record you saved earlier with the current one, or two saved records. **Explore synthetic example** shows a comparison without any files.
-
-The Lens compares overall status, enrolment, start and completion dates, primary and secondary endpoints, eligibility, sites, title, sponsor, phase and results availability. Each difference names its registry field, and one line gives the totals.
-
-### How entries are matched
-
-| What | How it is matched |
-|---|---|
-| Endpoints | By name, ignoring capitals. Time frame and description are then compared. |
-| Eligibility | Line by line, exact wording. |
-| Sites | By facility, city, state and country, ignoring capitals. Status is then compared. |
-| Everything else | The recorded values are compared directly. |
-
-Differences in spacing are ignored throughout. There is no fuzzy matching, so a reworded endpoint, eligibility line or site name appears as one no longer listed and one added.
-
-The Lens cannot retrieve past versions, so save the full record of any study you want to follow. ClinicalTrials.gov shows past versions under each study's Record History tab.
-
-## Use it with an AI assistant
-
-The Lens also comes as an MCP server, a small program that lets an AI assistant such as Claude run the same checks for you. It runs on your computer.
-
-1. Download the `.mcpb` file from the [latest release](https://github.com/Cabclinical/clinical-registry-lens/releases/latest).
-2. In the Claude desktop app, open the Extensions settings, choose **Advanced settings**, then **Install Extension**, and select the file.
-3. Ask: "Use ClinicalRegistry Lens to check NCT02374840."
-
-The [full guide](mcp/README.md) covers other AI assistants, saved records and privacy.
-
-### Same rules on the page and in the MCP server
-
-Both run the same rule files, `engine.js`, `compare.js` and `batch.js`, so the same record and reference date give the same flags. What differs:
-
-| | Web page | MCP server |
-|---|---|---|
-| Flags for a set of studies | The table counts "review needed" flags. "Not recorded" entries are noted separately | Lists every flag |
-| Flag wording | A short line with an explanation. The full text is in the inspection JSON | The full text |
-| Keeping records | You download files | Saves dated files in the Lens folder |
-
 ## What it does
 
 - **Separates statuses.** Overall recruitment status and individual site status are different registry fields, and the Lens keeps them apart.
@@ -75,45 +30,28 @@ Both run the same rule files, `engine.js`, `compare.js` and `batch.js`, so the s
 - **Makes gaps visible.** Missing, unknown and conflicting entries are flagged. Each flag says what it means, what it does not tell you, and which registry field it came from.
 - **Keeps the source.** Every report shows the official record, retrieval time, registry timestamp and rule version.
 - **Gives the same answer twice.** The checks are fixed rules. The same record and reference date give the same flags.
+- **Handles several studies.** [Check up to 20 studies](https://cabclinical.github.io/clinical-registry-lens/docs/#/several-studies) in one table, and save them as a set.
+- **Shows what changed.** [Compare two versions](https://cabclinical.github.io/clinical-registry-lens/docs/#/compare) of a record, field by field.
+- **Works with an AI assistant.** The same checks run as an [MCP server](mcp/README.md) on your computer.
+
+## Documentation
+
+| Page | What it covers |
+|---|---|
+| [What each flag means](https://cabclinical.github.io/clinical-registry-lens/docs/#/flags) | Every flag in plain language, with links to the registry's definitions |
+| [Save and export](https://cabclinical.github.io/clinical-registry-lens/docs/#/save-and-export) | The files you can download |
+| [Data dictionary](https://cabclinical.github.io/clinical-registry-lens/docs/#/data-dictionary) | Every column and field in those files |
+| [Changelog](CHANGELOG.md) | What changed in each version |
+
+The same pages are in the [docs](docs) folder, if you prefer to read them on GitHub.
 
 ## Who it is for
 
 Students and researchers first: anyone learning to read a trial record, or checking how complete and current records are before using them in a review or a study. Research coordinators, librarians and data teams are welcome too.
 
-## Save and export
-
-| Option | What you get |
-|---|---|
-| Save full record | The registry record as retrieved, with the retrieval time (UTC) in the file name. Can be imported again, or compared with a later version. |
-| Save this set | The full records of up to 20 studies in one file. Open it later to see what changed. |
-| Download inspection JSON | The flags, selected fields and provenance. Cannot be imported. |
-| Download all site rows CSV | Every site row, whatever country filter is selected. |
-| Download changes CSV | Every difference found in a comparison, one per row, with the fields checked and unchanged. |
-| Set summary CSV | One row per study in a set: status, dates, site counts and flags. |
-| Set changes CSV | Every difference found across a set you saved earlier, one per row. |
-| Print report | The current report, from your browser. Explanations you have open are printed too. |
-
-The [data dictionary](docs/data-dictionary.md) describes every column and field, including the set file format.
-
-Saved records include any study contact details the registry publishes. Do not use them for marketing lists. The same applies to saved sets.
-
-**Import record JSON** opens a saved ClinicalTrials.gov v2 study record. It is processed in your browser, and its original retrieval date is not verified.
-
 ## What it does not do
 
-The Lens is for information only. It is not medical advice, regulatory verification or eligibility determination, and it does not grade a study.
-
-- Records are reported by study sponsors and investigators. Dates in a record do not confirm that a study is open now.
-- The 12-month flag is a Lens rule, not a compliance finding. It is measured against the reference date, which is shown with the flag, defaults to today and can be changed at any time.
-- An overall status of Unknown does not establish whether a study is open or closed.
-- Something absent from a record may still exist. A record with no listed sites does not show that there are none.
-- Posted results do not show that a treatment works. Results not posted do not show noncompliance.
-- Month-only and year-only dates are treated as ranges, not given an invented day. Site rows are not deduplicated.
-- A comparison shows differences between two records. It does not say why a change was made or whether it matters, and it does not show versions in between.
-- Changes in order or spacing alone are not reported. See [how entries are matched](#how-entries-are-matched).
-- Fields outside the list above are not compared.
-
-Confirm participation details with the study team.
+The Lens is for information only. It is not medical advice, regulatory verification or eligibility determination, and it does not grade a study. Sponsors and investigators report the records, and something absent from a record may still exist. Confirm participation details with the study team. Read the [full list of limits](https://cabclinical.github.io/clinical-registry-lens/docs/#/limits).
 
 ## Data and privacy
 
@@ -121,26 +59,15 @@ Live lookups go directly from your browser to the [ClinicalTrials.gov API](https
 
 ## Run it yourself
 
-Download this repository and open `index.html` in a modern browser. The synthetic example and import work offline; live lookups need internet. If your browser restricts local files, run this in the folder and open http://localhost:8080/:
+Download this repository and open `index.html` in a modern browser. The synthetic example and import work offline; live lookups need internet. The site is static, with no backend, API key or build step.
+
+If your browser restricts local files, or to read the documentation site, run this in the folder and open `http://localhost:8080/`:
 
 ```sh
 python -m http.server 8080
 ```
 
-The site is static, with no backend, API key or build step. To host your own copy, fork the repository and turn on GitHub Pages for `main` and `/ (root)`.
-
-The page's security policy lets it run only its own files and connect only to ClinicalTrials.gov.
-
-To run the tests (Node.js 22 or later recommended, nothing to install):
-
-```sh
-node tests/engine.test.cjs
-node tests/compare.test.cjs
-node tests/batch.test.cjs
-node tests/mcp.test.cjs
-node tests/explain.test.cjs
-node tests/docs.test.cjs
-```
+To host your own copy, fork the repository and turn on GitHub Pages for `main` and `/ (root)`. The page's security policy lets it run only its own files and connect only to ClinicalTrials.gov.
 
 ## Feedback and contributions
 
@@ -150,17 +77,9 @@ If the Lens is useful to you, a star helps others find it.
 
 ## How to cite
 
-Name the version you used, because the checks can change between versions:
-
 > Cabimeryl Clinical. ClinicalRegistry Lens, version 0.5.0 [software]. https://github.com/Cabclinical/clinical-registry-lens
 
-GitHub's **Cite this repository** button gives the same details in other formats.
-
-For a methods section, you can adapt this sentence:
-
-> ClinicalTrials.gov records were retrieved on [date] and checked for missing, unknown, old or conflicting entries using ClinicalRegistry Lens, version 0.5.0, with a reference date of [YYYY-MM-DD].
-
-Please do not write that the Lens assessed the quality of a study. It checks what a record says, not how good the study is.
+See [how to cite](https://cabclinical.github.io/clinical-registry-lens/docs/#/cite) for a sentence you can adapt for a methods section.
 
 ## Status and license
 

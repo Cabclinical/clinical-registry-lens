@@ -1,0 +1,17 @@
+/* Lens colours for the documentation site. */
+:root {
+  --theme-color: #1f647c;
+  --color-text: #172b40;
+  --font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-weight: 400;
+  --font-size: 16px;
+  --sidebar-background: #f4f6f8;
+  --content-max-width: 54em;
+}
+.sidebar {
+  border-right: 1px solid #dbe3eb;
+}
+.app-name-link {
+  color: #142739;
+  font-weight: 700;
+}
