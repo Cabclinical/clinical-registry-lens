@@ -1,6 +1,6 @@
 name: Report a bad read
 description: The Lens showed something different from what the study record says.
-title: "Bad read: "
+title: 'Bad read: '
 body:
   - type: markdown
     attributes:
