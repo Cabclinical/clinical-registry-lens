@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "clinicalregistry-lens",
   "display_name": "ClinicalRegistry Lens",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Check how complete and current ClinicalTrials.gov records are, and see what changed in the studies you follow.",
   "long_description": "ClinicalRegistry Lens checks up to 20 public ClinicalTrials.gov records at a time with fixed, reproducible rules, saves dated copies in a folder on your computer, and compares them with the current records later.\n\nIt runs on your computer. NCT numbers are sent to ClinicalTrials.gov. Results are passed to the AI assistant you use it with.\n\nFor information only. Not medical advice, regulatory verification or eligibility determination.",
   "author": { "name": "Cabimeryl Clinical", "email": "hello@cabimeryl.com", "url": "https://cabimeryl.com/" },
