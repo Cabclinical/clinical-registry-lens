@@ -133,7 +133,7 @@ From **Save this set**. A JSON file with the full record of up to 20 studies, so
 | `dataTimestamp` | When the registry last processed its data, as it reports it |
 | `records` | List of full study records, each exactly as the registry sent it |
 
-**Format versions.** `setVersion` goes up only if the layout of the file changes, not with each Lens release. Versions 0.3.0 to 0.5.0 all use version 1. The Lens refuses a set made in a newer format instead of reading it wrongly. If the format changes, the plan is for later versions to keep opening version 1 files.
+**Format versions.** `setVersion` goes up only if the layout of the file changes, not with each Lens release. Versions 0.3.0 to 0.6.0 all use version 1. The Lens refuses a set made in a newer format instead of reading it wrongly. If the format changes, the plan is for later versions to keep opening version 1 files.
 
 ## Full record
 

@@ -49,8 +49,18 @@ assert.deepEqual(
 );
 assert.deepEqual(listed('Flag codes').sort(), [...x.codes].sort());
 // Versions agree everywhere they are shown.
-for (const f of ['README.md', 'CITATION.cff', 'mcp/manifest.json'])
+for (const f of ['README.md', 'CITATION.cff', 'mcp/manifest.json', 'docs/cite.md'])
   assert.ok(read(f).includes(lens.VERSION), f);
+for (const f of ['README.md', 'docs/cite.md'])
+  for (const [, v] of read(f).matchAll(/\bv(?:ersion )?(\d+\.\d+\.\d+)/g)) assert.equal(v, lens.VERSION, f);
+// Our own scripts and styles carry the version, so a browser never mixes an old saved copy with a new page.
+for (const f of ['index.html', 'docs/index.html']) {
+  const own = [...read(f).matchAll(/<(?:script|link rel="stylesheet")[^>]* (?:src|href)="([^"]+)"/g)]
+    .map((m) => m[1])
+    .filter((u) => !u.startsWith('vendor/'));
+  assert.ok(own.length > 2, f);
+  for (const u of own) assert.ok(u.endsWith('?v=' + lens.VERSION), `${f}: ${u}`);
+}
 // Every test file runs on GitHub and is named in the contributing guide.
 for (const f of fs.readdirSync(__dirname))
   for (const doc of ['.github/workflows/test.yml', 'CONTRIBUTING.md'])
@@ -97,7 +107,7 @@ for (const f of pages)
 for (const f of ['docs/index.html', 'index.html']) {
   const html = read(f);
   assert.ok(
-    html.indexOf('theme.js"></script>') > 0 && html.indexOf('theme.js') < html.indexOf('stylesheet'),
+    /theme\.js\?v=[\d.]+"><\/script>/.test(html) && html.indexOf('theme.js') < html.indexOf('stylesheet'),
     f,
   );
 }

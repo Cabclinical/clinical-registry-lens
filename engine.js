@@ -1,7 +1,7 @@
-/* ClinicalRegistry Lens v0.5.0 — deterministic public-record inspection. */
+/* ClinicalRegistry Lens v0.6.0 — deterministic public-record inspection. */
 (function (root) {
   'use strict';
-  const VERSION = '0.5.0',
+  const VERSION = '0.6.0',
     BASE = 'https://clinicaltrials.gov',
     idRx = /^NCT\d{8}$/;
   const VALID_STATUS = new Set([

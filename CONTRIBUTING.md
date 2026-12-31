@@ -17,6 +17,10 @@ node tests/docs.test.cjs
 
 Format the code before you commit: `npx prettier@3 --write .`
 
+## Versions
+
+A new version changes the number in `engine.js`, `mcp/manifest.json`, `CITATION.cff`, `README.md`, `docs/cite.md`, the page footer, and after `?v=` on the scripts and styles in `index.html` and `docs/index.html`. The tests fail if one is missed.
+
 ## Flags
 
 Give any new flag an entry in `explain.js`, `docs/data-dictionary.md` and `tools/flags-page.cjs`, then run `node tools/flags-page.cjs` to update the flags page. Do the same after changing an explanation.

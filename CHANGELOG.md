@@ -1,12 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.6.0
 - Guides with search, including a page that explains every flag, and a glossary of 42 key terms. Both have a button in the header.
 - Light and dark theme, with a switch in the header. It follows your computer until you choose.
 - New logo.
 - Fixed: the header on a phone has space above and below the text.
 - Shorter README. The detail is now in the guides.
-- Code reformatted so it is easier to read. The checks and the page work as before.
+- Fixed: after an update, a browser no longer mixes the new page with older saved styles or scripts.
+- Code reformatted so it is easier to read.
+- The checks and comparison rules are the same as in 0.5.0.
 
 ## 0.5.0
 - "What this means" beside every flag: what the entry is, why it is flagged and what it does not tell you, with links to the registry's definitions. "Explain every flag" opens them all.

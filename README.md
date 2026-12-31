@@ -78,10 +78,10 @@ If the Lens is useful to you, a star helps others find it.
 
 ## How to cite
 
-> Cabimeryl Clinical. ClinicalRegistry Lens, version 0.5.0 [software]. https://github.com/Cabclinical/clinical-registry-lens
+> Cabimeryl Clinical. ClinicalRegistry Lens, version 0.6.0 [software]. https://github.com/Cabclinical/clinical-registry-lens
 
 See [how to cite](https://cabclinical.github.io/clinical-registry-lens/docs/#/cite) for a sentence you can adapt for a methods section.
 
 ## Status and license
 
-v0.5.0. See the [changelog](CHANGELOG.md). The software is [MIT licensed](LICENSE); the license does not cover registry data.
+v0.6.0. See the [changelog](CHANGELOG.md). The software is [MIT licensed](LICENSE); the license does not cover registry data.
